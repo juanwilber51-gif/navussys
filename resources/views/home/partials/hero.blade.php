@@ -131,11 +131,11 @@
                     </div>
 
                     <!-- Boton directo a WhatsApp para consultar este sistema especifico -->
-                    <a href="https://wa.me/51935114374" target="_blank" class="btn btn-emerald-gradient w-100 py-2.5 rounded-pill fw-bold d-flex align-items-center justify-content-center gap-2 shadow-emerald">
+                    <a href="https://wa.me/51935114974" target="_blank" class="btn btn-emerald-gradient w-100 py-2.5 rounded-pill fw-bold d-flex align-items-center justify-content-center gap-2 shadow-emerald">
                         <!-- Icono de WhatsApp -->
                         <i class="bi bi-whatsapp fs-5"></i>
                         <!-- Texto del boton -->
-                        <span>Consultar por WhatsApp: +51 935114374</span>
+                        <span>Consultar por WhatsApp: +51 935114974</span>
                     </a>
                 </div>
             </div>

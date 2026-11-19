@@ -4,7 +4,7 @@
 // FORMATO: ESTRICTO APA 7MA EDICIÓN
 // PROYECTO: NAVUSSYS - PLATAFORMA DE VENTA DE SISTEMAS WEB
 // AUTOR: ING. JUAN WILBER SUPA TTITO
-// CONTACTO: +51 935114374 | juanwilber@gmail.com
+// CONTACTO: +51 935114974 | juanwilber51@gmail.com
 // UBICACION: AVENIDA GRAU CON CALLE 2 DE MAYO
 // ========================================================
 
@@ -97,7 +97,7 @@ $section->addTextBreak(3);
 // Datos del Autor y Asesor
 $section->addText("AUTOR DEL PROYECTO:", ['name' => 'Arial', 'size' => 10, 'bold' => true, 'color' => '64748B'], $pCentered);
 $section->addText("Ing. Juan Wilber Supa Ttito", ['name' => 'Arial', 'size' => 13, 'bold' => true, 'color' => '0F172A'], $pCentered);
-$section->addText("WhatsApp: +51 935114374 | Correo: juanwilber@gmail.com", $fontBody, $pCentered);
+$section->addText("WhatsApp: +51 935114974 | Correo: juanwilber51@gmail.com", $fontBody, $pCentered);
 $section->addText("Dirección: Avenida Grau con Calle 2 de Mayo, Cusco - Perú", $fontBody, $pCentered);
 $section->addTextBreak(2);
 
@@ -121,7 +121,7 @@ $section->addText(
     $pJustified
 );
 $section->addText(
-    "La problemática identificada radicaba en la comercialización informal e ineficiente de software en la región, donde las cotizaciones se realizaban mediante hojas de cálculo dispersas y chats de redes sociales, generando desconfianza en los compradores por la ausencia de entornos de prueba interactivos y demoras operativas. Para resolverlo, se diseñó e implementó una solución integral basada en el framework Laravel 12 (v12.70.0), el patrón arquitectónico Modelo-Vista-Controlador (MVC), PHP 8.3 y base de datos relacional (MySQL/SQLite). La plataforma ofrece un catálogo interactivo con filtrado dinámico en tiempo real, un simulador de demostraciones en vivo, un cotizador paramétrico con integración directa al API de WhatsApp (+51 935114374) y un panel de administración restringido con acceso secreto (Ctrl + Shift + A), protegiendo la consola de control contra accesos no autorizados.",
+    "La problemática identificada radicaba en la comercialización informal e ineficiente de software en la región, donde las cotizaciones se realizaban mediante hojas de cálculo dispersas y chats de redes sociales, generando desconfianza en los compradores por la ausencia de entornos de prueba interactivos y demoras operativas. Para resolverlo, se diseñó e implementó una solución integral basada en el framework Laravel 12 (v12.70.0), el patrón arquitectónico Modelo-Vista-Controlador (MVC), PHP 8.3 y base de datos relacional (MySQL/SQLite). La plataforma ofrece un catálogo interactivo con filtrado dinámico en tiempo real, un simulador de demostraciones en vivo, un cotizador paramétrico con integración directa al API de WhatsApp (+51 935114974) y un panel de administración restringido con acceso secreto (Ctrl + Shift + A), protegiendo la consola de control contra accesos no autorizados.",
     $fontBody,
     $pJustified
 );
@@ -187,7 +187,7 @@ $section->addText(
 $section->addText("Objetivos Específicos:", $fontBodyBold, $pLeft);
 $section->addListItem("1. Identificar, analizar y especificar los requerimientos funcionales (RF), no funcionales (RNF) y reglas de negocio (RB) que gobiernan la venta de licencias de software y código fuente.", 0, $fontBody, $pJustified);
 $section->addListItem("2. Diseñar la arquitectura técnica y los 10 artefactos UML requeridos (contexto, procesos AS-IS/TO-BE, casos de uso, clases, entidad-relación, secuencia, componentes, despliegue y navegación) con estética visual de Rational Rose.", 0, $fontBody, $pJustified);
-$section->addListItem("3. Construir la solución web en PHP 8.3 con arquitectura limpia MVC, vistas responsivas, cotizador interactivo en tiempo real con enlace directo a WhatsApp (+51 935114374) y módulo administrativo protegido con acceso no indexado.", 0, $fontBody, $pJustified);
+$section->addListItem("3. Construir la solución web en PHP 8.3 con arquitectura limpia MVC, vistas responsivas, cotizador interactivo en tiempo real con enlace directo a WhatsApp (+51 935114974) y módulo administrativo protegido con acceso no indexado.", 0, $fontBody, $pJustified);
 $section->addListItem("4. Ejecutar planes de prueba funcionales y pruebas de seguridad para validar el cumplimiento de la matriz de trazabilidad y la integridad de los datos.", 0, $fontBody, $pJustified);
 
 $section->addTitle("1.6. Justificación del Proyecto", 2);
@@ -334,7 +334,7 @@ $table2->addCell(1800)->addText("Gestión de Pedidos", $fontTableCell);
 $table2->addRow();
 $table2->addCell(1200)->addText("RB-05", $fontTableHead);
 $table2->addCell(2500)->addText("Notificación WhatsApp", $fontTableCell);
-$table2->addCell(3500)->addText("Al confirmarse un pedido, se genera una URL con texto estructurado dirigida al número oficial +51 935114374.", $fontTableCell);
+$table2->addCell(3500)->addText("Al confirmarse un pedido, se genera una URL con texto estructurado dirigida al número oficial +51 935114974.", $fontTableCell);
 $table2->addCell(1800)->addText("Integración Externa", $fontTableCell);
 
 $table2->addRow(300, $tableRowLastStyle);
@@ -364,7 +364,7 @@ $rfs = [
     ["RF-03", "El sistema debe incluir un simulador de demostraciones en vivo donde el usuario interactúe con funciones de POS, Kardex y SUNAT.", "Alta", "Ejecución de venta simulada y cálculo de saldos en pantalla."],
     ["RF-04", "El sistema debe incluir una calculadora interactiva de presupuestos que compute en vivo el total según licencia y complementos.", "Alta", "Actualización automática del valor en soles S/. al marcar checks."],
     ["RF-05", "El sistema debe registrar las solicitudes de cotización en la base de datos almacenando datos del cliente, sistema y monto.", "Alta", "Registro persistido en tabla 'pedidos' con ID autoincremental."],
-    ["RF-06", "El sistema debe generar un enlace preconfigurado al API de WhatsApp (+51 935114374) con el resumen de la cotización.", "Alta", "Apertura de chat formal con el Ing. Juan Wilber Supa Ttito."],
+    ["RF-06", "El sistema debe generar un enlace preconfigurado al API de WhatsApp (+51 935114974) con el resumen de la cotización.", "Alta", "Apertura de chat formal con el Ing. Juan Wilber Supa Ttito."],
     ["RF-07", "El sistema debe mantener oculta la opción de acceso administrativo en las barras de menú públicas para evitar intrusión.", "Alta", "Inexistencia de enlace visible de login para visitantes."],
     ["RF-08", "El sistema debe permitir el acceso al administrador mediante la ruta directa /admin/login o el atajo Ctrl + Shift + A.", "Alta", "Redirección inmediata a formulario seguro con autenticación bcrypt."],
     ["RF-09", "El sistema debe ofrecer un panel de control con métricas clave (total sistemas, pedidos, ingresos proyectados y mensajes).", "Alta", "KPIs calculados en tiempo real mediante consultas SQL agregadas."],
@@ -610,7 +610,7 @@ $section->addListItem("3. Cifrado y Sesión: Verificación de hash bcrypt median
 
 $section->addTitle("5.4. Integración del Cotizador con WhatsApp API", 2);
 $section->addText(
-    "El cotizador dinámico implementado en 'main.js' calcula el costo en Soles (S/.) en tiempo real a medida que el usuario selecciona el sistema, tipo de licencia (Comercial vs Código Fuente) y servicios adicionales. Al confirmar, los datos se almacenan en la tabla 'pedidos' y se arma un mensaje codificado con formato formal dirigido al número +51 935114374 del Ing. Juan Wilber Supa Ttito.",
+    "El cotizador dinámico implementado en 'main.js' calcula el costo en Soles (S/.) en tiempo real a medida que el usuario selecciona el sistema, tipo de licencia (Comercial vs Código Fuente) y servicios adicionales. Al confirmar, los datos se almacenan en la tabla 'pedidos' y se arma un mensaje codificado con formato formal dirigido al número +51 935114974 del Ing. Juan Wilber Supa Ttito.",
     $fontBody,
     $pJustified
 );
@@ -646,7 +646,7 @@ $cps = [
     ["CP-03", "Cotizador Dinámico", "Seleccionar 'NAVUS-POS', marcar 'Hosting' (+120).", "Total cambia de S/. 350 a S/. 470 automáticamente.", "Validado"],
     ["CP-04", "Registro Pedido", "Enviar modal con datos: Carlos / +51984123456.", "Inserta registro en BD y abre WhatsApp con datos.", "Validado"],
     ["CP-05", "Seguridad Ruta Admin", "Ingresar a /admin/dashboard sin iniciar sesión.", "Redirige a /admin/login con mensaje de error 'unauthorized'.", "Validado"],
-    ["CP-06", "Login Administrativo", "Ingresar juanwilber@gmail.com / AdminNavus2026*.", "Autentica con bcrypt y concede acceso al panel de control.", "Validado"],
+    ["CP-06", "Login Administrativo", "Ingresar juanwilber51@gmail.com / AdminNavus2026*.", "Autentica con bcrypt y concede acceso al panel de control.", "Validado"],
     ["CP-07", "CRUD Sistemas", "Crear nuevo sistema 'NAVUS-PHARMA' precio 450.", "Guarda en BD y aparece visible en catálogo público.", "Validado"],
     ["CP-08", "Descarga Word APA7", "Clic en botón 'Descargar Documento APA7'.", "Descarga binaria del archivo .docx formal sin errores.", "Validado"]
 ];
@@ -695,7 +695,7 @@ $matriz = [
     ["RF-03", "CU-02", "DG-04, DG-10", "DemoSimulator.js / home.php", "CP-02", "Validado"],
     ["RF-04", "CU-03", "DG-04, DG-10", "PriceCalculator / home.php", "CP-03", "Validado"],
     ["RF-05", "CU-04", "DG-05, DG-06, DG-07", "PedidoCotizacion.php / BD", "CP-04", "Validado"],
-    ["RF-06", "CU-04", "DG-01, DG-07", "WhatsApp API (+51 935114374)", "CP-04", "Validado"],
+    ["RF-06", "CU-04", "DG-01, DG-07", "WhatsApp API (+51 935114974)", "CP-04", "Validado"],
     ["RF-07", "CU-07", "DG-01, DG-10", "views/layouts/header.php", "CP-05", "Validado"],
     ["RF-08", "CU-07", "DG-07B, DG-08", "AdminAuthController.php", "CP-06", "Validado"],
     ["RF-09", "CU-08", "DG-08, DG-09, DG-10", "AdminDashboardController.php", "CP-06", "Validado"],
@@ -739,7 +739,7 @@ $section->addTitle("8.1. Conclusiones", 2);
 $section->addListItem("1. Se desarrolló e implementó con éxito la plataforma web NAVUSSYS, resolviendo la problemática de comercialización informal de software mediante una vitrina tecnológica interactiva con arquitectura limpia MVC en PHP 8.3.", 0, $fontBody, $pJustified);
 $section->addListItem("2. Se cumplió rigurosamente con los 10 diagramas exigidos por la guía académica utilizando la notación gráfica clásica de Rational Rose, demostrando coherencia absoluta entre el análisis, diseño de base de datos y la programación.", 0, $fontBody, $pJustified);
 $section->addListItem("3. Se implementó una solución de alta seguridad al ocultar el login administrativo de la navegación pública, proveyendo acceso por atajo (Ctrl+Shift+A) o ruta directa protegida por bcrypt y middleware de sesión.", 0, $fontBody, $pJustified);
-$section->addListItem("4. La integración directa del cotizador dinámico con WhatsApp API (+51 935114374) y correo electrónico institucional (juanwilber@gmail.com) optimizó la comunicación directa con el desarrollador Juan Wilber Supa Ttito.", 0, $fontBody, $pJustified);
+$section->addListItem("4. La integración directa del cotizador dinámico con WhatsApp API (+51 935114974) y correo electrónico institucional (juanwilber51@gmail.com) optimizó la comunicación directa con el desarrollador Juan Wilber Supa Ttito.", 0, $fontBody, $pJustified);
 
 $section->addTitle("8.2. Recomendaciones", 2);
 $section->addListItem("1. Para el despliegue en producción en la nube, se recomienda instalar un certificado de seguridad SSL Let's Encrypt y configurar un servidor virtual privado (VPS) con Nginx y PHP-FPM.", 0, $fontBody, $pJustified);
@@ -784,11 +784,11 @@ $section->addTitle("Anexo B: Manual Breve de Usuario por Rol", 2);
 $section->addText("Rol Cliente:", $fontBodyBold, $pLeft);
 $section->addText("• Ingresar a la tienda, explorar los sistemas web en venta y aplicar filtros por categoría o buscador.", $fontBody, $pLeft);
 $section->addText("• Hacer clic en 'Probar Demo en Vivo' para probar el simulador interactivo.", $fontBody, $pLeft);
-$section->addText("• Seleccionar complementos en el cotizador y hacer clic en 'Solicitar Cotización por WhatsApp' (+51 935114374).", $fontBody, $pLeft);
+$section->addText("• Seleccionar complementos en el cotizador y hacer clic en 'Solicitar Cotización por WhatsApp' (+51 935114974).", $fontBody, $pLeft);
 
 $section->addText("Rol Administrador (Ing. Juan Wilber Supa Ttito):", $fontBodyBold, $pLeft);
 $section->addText("• Acceder mediante la combinación de teclas Ctrl + Shift + A o ingresando a la URL: http://localhost/proyecto/index.php?url=admin/login.", $fontBody, $pLeft);
-$section->addText("• Credenciales de demostración: Usuario: juanwilber@gmail.com | Contraseña: AdminNavus2026*.", $fontBody, $pLeft);
+$section->addText("• Credenciales de demostración: Usuario: juanwilber51@gmail.com | Contraseña: AdminNavus2026*.", $fontBody, $pLeft);
 $section->addText("• En el panel de control: visualizar métricas en gráficos de Chart.js, crear nuevos sistemas web en venta, editar precios y descargar la memoria en Word.", $fontBody, $pLeft);
 
 $section->addTitle("Anexo C: Diccionario de Datos Completo", 2);

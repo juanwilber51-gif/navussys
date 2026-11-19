@@ -89,8 +89,8 @@
                             </div>
                             <div>
                                 <span class="d-block text-slate-500 fs-xs text-uppercase fw-semibold">WhatsApp Oficial</span>
-                                <a href="https://wa.me/51935114374" target="_blank" class="text-emerald text-decoration-none fw-bold">
-                                    +51 935114374
+                                <a href="https://wa.me/51935114974" target="_blank" class="text-emerald text-decoration-none fw-bold">
+                                    +51 935114974
                                 </a>
                             </div>
                         </div>
@@ -102,8 +102,8 @@
                             </div>
                             <div>
                                 <span class="d-block text-slate-500 fs-xs text-uppercase fw-semibold">Correo Electrónico</span>
-                                <a href="mailto:juanwilber@gmail.com" class="text-slate-800 text-decoration-none fw-semibold">
-                                    juanwilber@gmail.com
+                                <a href="mailto:juanwilber51@gmail.com" class="text-slate-800 text-decoration-none fw-semibold">
+                                    juanwilber51@gmail.com
                                 </a>
                             </div>
                         </div>

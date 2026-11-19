@@ -79,8 +79,8 @@
                         <!-- Enlace con numero telefonico -->
                         <div>
                             <span class="d-block text-slate-400 fs-xs text-uppercase fw-semibold">WhatsApp & Llamadas</span>
-                            <a href="https://wa.me/51935114374" target="_blank" class="text-emerald text-decoration-none fw-bold hover-underline">
-                                +51 935114374
+                            <a href="https://wa.me/51935114974" target="_blank" class="text-emerald text-decoration-none fw-bold hover-underline">
+                                +51 935114974
                             </a>
                         </div>
                     </div>
@@ -93,8 +93,8 @@
                         <!-- Enlace de correo mailto -->
                         <div>
                             <span class="d-block text-slate-400 fs-xs text-uppercase fw-semibold">Correo Electronico</span>
-                            <a href="mailto:juanwilber@gmail.com" class="text-white text-decoration-none hover-underline">
-                                juanwilber@gmail.com
+                            <a href="mailto:juanwilber51@gmail.com" class="text-white text-decoration-none hover-underline">
+                                juanwilber51@gmail.com
                             </a>
                         </div>
                     </div>

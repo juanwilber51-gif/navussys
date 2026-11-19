@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Registra el usuario administrador Juan Wilber Supa Ttito
         User::firstOrCreate(
-            ['email' => 'juanwilber@gmail.com'],
+            ['email' => 'juanwilber51@gmail.com'],
             [
                 'name' => 'Juan Wilber Supa Ttito',
                 'password' => Hash::make('AdminNavus2026*'),

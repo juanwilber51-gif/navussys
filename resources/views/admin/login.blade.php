@@ -85,7 +85,7 @@
                 <label class="form-label text-slate-300 small fw-medium">Correo del Administrador</label> {{-- Etiqueta email --}}
                 <div class="input-group">
                     <span class="input-group-text bg-slate-900 border-slate-700 text-slate-400 border-end-0 rounded-start-3"><i class="bi bi-envelope-fill"></i></span>
-                    <input type="email" name="email" class="form-control border-start-0 rounded-end-3" placeholder="admin@navussys.com" value="{{ old('email', 'juanwilber@gmail.com') }}" required autofocus> {{-- Campo de correo --}}
+                    <input type="email" name="email" class="form-control border-start-0 rounded-end-3" placeholder="admin@navussys.com" value="{{ old('email', 'juanwilber51@gmail.com') }}" required autofocus> {{-- Campo de correo --}}
                 </div>
             </div>
 
@@ -106,7 +106,7 @@
         {{-- Cuadro informativo de credenciales demo --}}
         <div class="p-3 rounded-3 bg-slate-900/60 border border-slate-700/60 text-center small text-slate-400">
             <span class="d-block text-warning fw-semibold fs-xs mb-1"><i class="bi bi-info-circle-fill me-1"></i> Credenciales de Demostración:</span>
-            <div class="fs-xs">Usuario: <strong class="text-white">juanwilber@gmail.com</strong></div> {{-- Usuario de prueba --}}
+            <div class="fs-xs">Usuario: <strong class="text-white">juanwilber51@gmail.com</strong></div> {{-- Usuario de prueba --}}
             <div class="fs-xs">Clave: <strong class="text-white">AdminNavus2026*</strong></div> {{-- Clave de prueba --}}
         </div>
 

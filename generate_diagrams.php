@@ -224,7 +224,7 @@ drawArrow($im, $c, 750, 220, 590, 220, false, "3: Login privado (Ctrl+Shift+A)",
 drawArrow($im, $c, 750, 260, 590, 260, false, "4: CRUD sistemas y estados de pedido", $font);
 
 // Sistema Externo 1: Pasarela WhatsApp Web API
-drawRoseBox($im, $c, 160, 390, 240, 90, "API WhatsApp (+51 935114374)", [
+drawRoseBox($im, $c, 160, 390, 240, 90, "API WhatsApp (+51 935114974)", [
     "<<External Communication API>>",
     "Recepción de solicitudes de compra",
     "Atención directa al cliente por chat"
@@ -232,7 +232,7 @@ drawRoseBox($im, $c, 160, 390, 240, 90, "API WhatsApp (+51 935114374)", [
 drawArrow($im, $c, 370, 340, 310, 390, false, "Envío de pedido estructurado", $font);
 
 // Sistema Externo 2: Servicio de Correo SMTP / DNS
-drawRoseBox($im, $c, 520, 390, 250, 90, "Servidor Correo (juanwilber@gmail.com)", [
+drawRoseBox($im, $c, 520, 390, 250, 90, "Servidor Correo (juanwilber51@gmail.com)", [
     "<<External Mail Service>>",
     "Notificaciones de formulario de contacto",
     "Confirmación de pedidos registrados"
@@ -651,7 +651,7 @@ $cols = [
     ['x' => 430, 'name' => ":HomeController\n(Controlador)", 'isActor' => false],
     ['x' => 610, 'name' => ":Pedido\n(Modelo)", 'isActor' => false],
     ['x' => 770, 'name' => ":MySQL / SQLite\n(Base de Datos)", 'isActor' => false],
-    ['x' => 890, 'name' => "WhatsApp API\n(+51 935114374)", 'isActor' => false]
+    ['x' => 890, 'name' => "WhatsApp API\n(+51 935114974)", 'isActor' => false]
 ];
 
 foreach ($cols as $col) {
@@ -707,7 +707,7 @@ foreach ($cols2 as $col) {
 drawArrow($im, $c, 90, 170, 260, 170, false, "1: Pulsa Ctrl+Shift+A o /admin/login", $font);
 drawArrow($im, $c, 260, 200, 90, 200, true, "2: Renderiza vista de login privada", $font);
 drawArrow($im, $c, 90, 230, 450, 230, false, "3: POST /admin/authenticate (email, pass)", $font);
-drawArrow($im, $c, 450, 260, 640, 260, false, "4: findByEmail('juanwilber@gmail.com')", $font);
+drawArrow($im, $c, 450, 260, 640, 260, false, "4: findByEmail('juanwilber51@gmail.com')", $font);
 drawArrow($im, $c, 640, 290, 450, 290, true, "5: password_verify(hash, pass) = TRUE", $font);
 drawArrow($im, $c, 450, 320, 260, 320, false, '6: Inicia sesion admin_user', $font);
 drawArrow($im, $c, 260, 350, 90, 350, true, "7: Redirige a /admin/dashboard", $font);
@@ -810,7 +810,7 @@ drawArrow($im, $c, 640, 270, 710, 270, false, "TCP/IP Socket (Puerto 3306 / Arch
 
 // Dispositivo externo WhatsApp API
 drawRoseBox($im, $c, 150, 440, 300, 60, "Dispositivo Móvil Administrador", [
-    "WhatsApp Business (+51 935114374)",
+    "WhatsApp Business (+51 935114974)",
     "Ing. Juan Wilber Supa Ttito"
 ], $font, $fontBold, "Device");
 drawArrow($im, $c, 470, 420, 320, 440, false, "WhatsApp Webhook / Direct Chat API", $font);
@@ -838,7 +838,7 @@ drawRoseBox($im, $c, 60, 110, 130, 40, "Inicio / Catálogo\n(home.php)", [], $fo
 drawRoseBox($im, $c, 230, 110, 130, 40, "Simulador Demos\n(#demo-simulador)", [], $font, $fontBold);
 drawRoseBox($im, $c, 390, 110, 130, 40, "Cotizador Dinámico\n(#calculadora)", [], $font, $fontBold);
 drawRoseBox($im, $c, 550, 110, 130, 40, "Modal Pedido\n(#orderModal)", [], $font, $fontBold);
-drawRoseBox($im, $c, 710, 110, 140, 40, "WhatsApp API\n(+51 935114374)", [], $font, $fontBold);
+drawRoseBox($im, $c, 710, 110, 140, 40, "WhatsApp API\n(+51 935114974)", [], $font, $fontBold);
 
 drawArrow($im, $c, 190, 130, 230, 130);
 drawArrow($im, $c, 360, 130, 390, 130);
@@ -907,7 +907,7 @@ imagettftext($im, 6.5, 0, 365, 400, $c['black'], $font, "[v] Instalación Remota
 imagefilledrectangle($im, 355, 420, 595, 475, $c['blueLight']);
 imagettftext($im, 8, 0, 390, 442, $c['blue'], $fontBold, "PRESUPUESTO: S/. 550.00");
 imagefilledrectangle($im, 380, 450, 570, 468, $c['green']);
-imagettftext($im, 6.5, 0, 395, 463, $c['white'], $fontBold, "Enviar por WhatsApp (+51 935114374)");
+imagettftext($im, 6.5, 0, 395, 463, $c['white'], $fontBold, "Enviar por WhatsApp (+51 935114974)");
 
 // Wireframe 3: Panel Administrativo Privado
 imagefilledrectangle($im, 640, 250, 920, 550, $c['white']);

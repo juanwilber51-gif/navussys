@@ -4,7 +4,7 @@
 // FORMATO OFICIAL: APA 7MA EDICIÓN (SIN RESÚMENES - DOCUMENTACIÓN ÍNTEGRA)
 // PROYECTO: NAVUSSYS - SISTEMA WEB EN LARAVEL 12 PARA VENTA DE SOFTWARE
 // AUTOR: ING. JUAN WILBER SUPA TTITO
-// CONTACTO: +51 935114374 | juanwilber@gmail.com
+// CONTACTO: +51 935114974 | juanwilber51@gmail.com
 // UBICACIÓN: AVENIDA GRAU CON CALLE 2 DE MAYO, CUSCO - PERÚ
 // ============================================================================
 
@@ -95,7 +95,7 @@ $section->addTextBreak(2);
 
 $section->addText("AUTOR Y DESARROLLADOR:", ['name' => 'Arial', 'size' => 10, 'bold' => true, 'color' => '64748B'], $pCentered);
 $section->addText("Ing. Juan Wilber Supa Ttito", ['name' => 'Arial', 'size' => 13, 'bold' => true, 'color' => '0F172A'], $pCentered);
-$section->addText("WhatsApp: +51 935114374 | Correo: juanwilber@gmail.com", $fontBody, $pCentered);
+$section->addText("WhatsApp: +51 935114974 | Correo: juanwilber51@gmail.com", $fontBody, $pCentered);
 $section->addText("Dirección: Avenida Grau con Calle 2 de Mayo, Cusco - Perú", $fontBody, $pCentered);
 $section->addTextBreak(2);
 
@@ -193,7 +193,7 @@ $section->addText(
     $pJustified
 );
 $section->addText(
-    "Justificación Operativa: Centraliza la atención en el Ing. Juan Wilber Supa Ttito a través de enlaces directos a WhatsApp (+51 935114374), agilizando el despacho y soporte post-venta.",
+    "Justificación Operativa: Centraliza la atención en el Ing. Juan Wilber Supa Ttito a través de enlaces directos a WhatsApp (+51 935114974), agilizando el despacho y soporte post-venta.",
     $fontBody,
     $pJustified
 );
@@ -303,7 +303,7 @@ $rbs = [
     ["RB-02", "Modalidades de Venta", "Los sistemas pueden cotizarse como Licencia Comercial (precio base) o con Código Fuente Completo (precio superior).", "Cotización"],
     ["RB-03", "Servicios Adicionales", "Hosting Web (+S/.120), Instalación (+S/.80) y Capacitación (+S/.90) se calculan acumulativamente al instante.", "Cotizador"],
     ["RB-04", "Validación de Pedido", "Para emitir una orden es obligatorio que el cliente consigne Nombre, Email válido y Teléfono/WhatsApp de contacto.", "Pedidos"],
-    ["RB-05", "Despacho a WhatsApp", "Al registrar la cotización, el sistema genera automáticamente un mensaje estructurado hacia el WhatsApp +51 935114374 del desarrollador.", "Integración"],
+    ["RB-05", "Despacho a WhatsApp", "Al registrar la cotización, el sistema genera automáticamente un mensaje estructurado hacia el WhatsApp +51 935114974 del desarrollador.", "Integración"],
     ["RB-06", "Privilegios CRUD", "Solo el administrador autenticado en sesión puede crear, editar precios o eliminar sistemas del catálogo comercial.", "Mantenimiento"]
 ];
 
@@ -337,7 +337,7 @@ $rfs = [
     ["RF-03", "Disponer de simulador interactivo para probar funciones de ventas POS, inventarios Kardex y facturación.", "Alta", "Operación simulada en vivo y modal de ticket."],
     ["RF-04", "Calcular cotizaciones paramétricas automáticas según modalidad de licencia y servicios añadidos.", "Alta", "Actualización reactiva de monto en Soles (S/.)."],
     ["RF-05", "Registrar solicitudes de compra en la base de datos con persistencia transaccional.", "Alta", "Inserción verificada en tabla 'pedidos'."],
-    ["RF-06", "Generar enlace automático a WhatsApp (+51 935114374) con el mensaje de la cotización realizada.", "Alta", "Apertura de chat formal con Juan Wilber."],
+    ["RF-06", "Generar enlace automático a WhatsApp (+51 935114974) con el mensaje de la cotización realizada.", "Alta", "Apertura de chat formal con Juan Wilber."],
     ["RF-07", "Ocultar cualquier enlace de login administrativo en las barras de menú públicas del sistema.", "Alta", "Inexistencia de botón visible de login."],
     ["RF-08", "Permitir el acceso administrativo mediante la ruta privada /admin/login o atajo secreto Ctrl+Shift+A.", "Alta", "Autenticación segura con contraseña Bcrypt."],
     ["RF-09", "Desplegar panel de control con indicadores clave (ventas estimadas, total pedidos, mensajes).", "Alta", "Métricas en tiempo real y gráficos estadísticos."],
@@ -582,7 +582,7 @@ $codeSnippet1 = "public function submitOrder(Request \$request) {\n" .
     "        'precio_total'   => \$precioCalculado,\n" .
     "        'estado'         => 'Pendiente'\n" .
     "    ]);\n" .
-    "    // Genera enlace de WhatsApp directo al titular +51 935114374\n" .
+    "    // Genera enlace de WhatsApp directo al titular +51 935114974\n" .
     "    return response()->json(['whatsapp_url' => \$waUrl, 'pedido_id' => \$pedido->id]);\n" .
     "}";
 
@@ -602,7 +602,7 @@ $section->addText(
 );
 $section->addListItem("1. Ingresando directamente a la URL privada: http://127.0.0.1:8000/admin/login.", 0, $fontBody, $pJustified);
 $section->addListItem("2. Presionando la combinación secreta de teclas Ctrl + Shift + A desde cualquier vista pública de la tienda, detectada por el evento keydown en main.js.", 0, $fontBody, $pJustified);
-$section->addListItem("3. Credenciales de acceso: Usuario: juanwilber@gmail.com | Contraseña: AdminNavus2026* protegida con algoritmo de hash Bcrypt.", 0, $fontBody, $pJustified);
+$section->addListItem("3. Credenciales de acceso: Usuario: juanwilber51@gmail.com | Contraseña: AdminNavus2026* protegida con algoritmo de hash Bcrypt.", 0, $fontBody, $pJustified);
 
 $section->addPageBreak();
 
@@ -636,7 +636,7 @@ $cps = [
     ["CP-04", "Cotizador Dinámico", "Seleccionar 'NAVUS-POS', marcar 'Hosting' (+120).", "Recalcula total en tiempo real de S/.350 a S/.470.", "Aprobado"],
     ["CP-05", "Registro de Pedido", "Enviar orden de cotización con datos de contacto.", "Inserta registro en BD y genera URL a WhatsApp.", "Aprobado"],
     ["CP-06", "Seguridad Ruta Admin", "Intentar acceder a /admin/dashboard sin estar autenticado.", "Bloquea acceso y redirige a formulario /admin/login.", "Aprobado"],
-    ["CP-07", "Autenticación Admin", "Ingresar juanwilber@gmail.com / AdminNavus2026*.", "Verifica hash Bcrypt y otorga sesión de administración.", "Aprobado"],
+    ["CP-07", "Autenticación Admin", "Ingresar juanwilber51@gmail.com / AdminNavus2026*.", "Verifica hash Bcrypt y otorga sesión de administración.", "Aprobado"],
     ["CP-08", "CRUD Sistemas", "Crear nuevo sistema 'NAVUS-CLINIC' con precio S/.650.", "Registra en BD y se visualiza en la tienda pública.", "Aprobado"],
     ["CP-09", "Estado de Pedidos", "Cambiar estado de orden #1 a 'Entregado'.", "Actualiza persistencia y refresca lista en el panel.", "Aprobado"],
     ["CP-10", "Pruebas Unitarias", "Ejecución automatizada de la suite con php artisan test.", "6 pruebas automatizadas aprobadas con 12 aserciones.", "Aprobado"]
@@ -686,7 +686,7 @@ $matriz = [
     ["RF-03", "CU-02", "DG-04, DG-10", "home.blade.php / main.js (Simulador)", "CP-03", "Aprobado"],
     ["RF-04", "CU-03", "DG-04, DG-10", "main.js (Cotizador Paramétrico)", "CP-04", "Aprobado"],
     ["RF-05", "CU-04", "DG-05, DG-06, DG-07", "HomeController@submitOrder / Pedido.php", "CP-05", "Aprobado"],
-    ["RF-06", "CU-04", "DG-01, DG-07", "WhatsApp API (+51 935114374)", "CP-05", "Aprobado"],
+    ["RF-06", "CU-04", "DG-01, DG-07", "WhatsApp API (+51 935114974)", "CP-05", "Aprobado"],
     ["RF-07", "CU-05", "DG-01, DG-10", "resources/views/layouts/app.blade.php", "CP-06", "Aprobado"],
     ["RF-08", "CU-05", "DG-07B, DG-08", "AdminAuthController@login / login.blade.php", "CP-07", "Aprobado"],
     ["RF-09", "CU-06", "DG-08, DG-09, DG-10", "AdminDashboardController@index", "CP-07", "Aprobado"],
@@ -725,7 +725,7 @@ $section->addTitle("8.1. Conclusiones", 2);
 $section->addListItem("1. Se desarrolló e implementó exitosamente la plataforma web NAVUSSYS bajo el framework Laravel 12 (v12.72.0) y PHP 8.3, respondiendo con rigor técnico y funcional a las necesidades de comercialización de software comercial.", 0, $fontBody, $pJustified);
 $section->addListItem("2. Se cumplió al 100% con los 10 diagramas arquitecturales requeridos por la guía académica utilizando la notación clásica de Rational Rose, garantizando la coherencia metodológica entre el análisis, la base de datos y la implementación.", 0, $fontBody, $pJustified);
 $section->addListItem("3. Se diseñó un mecanismo de seguridad efectivo al ocultar el login administrativo de la navegación pública, posibilitando el ingreso exclusivo mediante atajo de teclado (Ctrl + Shift + A) o URL privada protegida con Bcrypt.", 0, $fontBody, $pJustified);
-$section->addListItem("4. La vinculación automática de pedidos con WhatsApp API (+51 935114374) y correo institucional (juanwilber@gmail.com) optimizó la comunicación comercial directa con el Ing. Juan Wilber Supa Ttito.", 0, $fontBody, $pJustified);
+$section->addListItem("4. La vinculación automática de pedidos con WhatsApp API (+51 935114974) y correo institucional (juanwilber51@gmail.com) optimizó la comunicación comercial directa con el Ing. Juan Wilber Supa Ttito.", 0, $fontBody, $pJustified);
 
 $section->addTitle("8.2. Recomendaciones", 2);
 $section->addListItem("1. Para el despliegue en producción en la nube, se recomienda alojar el proyecto en un servidor VPS Ubuntu 24.04 LTS con Nginx y PHP-FPM 8.3, configurando certificados SSL gratuitos mediante Let's Encrypt.", 0, $fontBody, $pJustified);
@@ -859,7 +859,7 @@ $section->addTitle("Anexo B: Manual de Puesta en Marcha con Laravel 12", 2);
 $section->addText("1. Iniciar el servidor local ejecutando: php artisan serve.", $fontBody, $pLeft);
 $section->addText("2. Acceder a la tienda pública en: http://127.0.0.1:8000.", $fontBody, $pLeft);
 $section->addText("3. Acceder al panel de administración presionando Ctrl + Shift + A o visitando: http://127.0.0.1:8000/admin/login.", $fontBody, $pLeft);
-$section->addText("4. Ingresar credenciales: Usuario: juanwilber@gmail.com | Contraseña: AdminNavus2026*.", $fontBody, $pLeft);
+$section->addText("4. Ingresar credenciales: Usuario: juanwilber51@gmail.com | Contraseña: AdminNavus2026*.", $fontBody, $pLeft);
 
 // ============================================================================
 // GUARDADO DIRECTO DEL DOCUMENTO EN TODAS LAS UBICACIONES REQUERIDAS

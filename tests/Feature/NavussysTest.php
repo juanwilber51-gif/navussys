@@ -39,7 +39,7 @@ class NavussysTest extends TestCase
     {
         // Envía credenciales válidas al endpoint de login
         $response = $this->post('/admin/authenticate', [
-            'email' => 'juanwilber@gmail.com', // Correo del administrador
+            'email' => 'juanwilber51@gmail.com', // Correo del administrador
             'password' => 'AdminNavus2026*',   // Clave segura del administrador
         ]);
         // Verifica redirección al panel de control

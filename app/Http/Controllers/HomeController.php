@@ -171,7 +171,7 @@ class HomeController extends Controller
                       . "\n¿Podemos coordinar la demostración en vivo y detalles de entrega?";
 
         // Genera el enlace directo para la API de WhatsApp web o movil
-        $whatsappUrl = 'https://wa.me/51935114374?text=' . rawurlencode($whatsappText);
+        $whatsappUrl = 'https://wa.me/51935114974?text=' . rawurlencode($whatsappText);
 
         // Retorna respuesta JSON utilizando el Facade Response para compatibilidad total con el tipado
         return Response::json([

@@ -1,7 +1,7 @@
 // ========================================================
 // JAVASCRIPT PRINCIPAL DE LA PLATAFORMA NAVUSSYS (LARAVEL 12)
 // Desarrollador: Ing. Juan Wilber Supa Ttito
-// Contacto: +51 935114374 | juanwilber@gmail.com
+// Contacto: +51 935114974 | juanwilber51@gmail.com
 // ========================================================
 
 // Espera a que el DOM este completamente cargado
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Actualiza el enlace de WhatsApp del boton
         if (calcBtnWhatsApp) {
-            calcBtnWhatsApp.href = `https://wa.me/51935114374?text=${encodeURIComponent(mensajeWhatsApp)}`;
+            calcBtnWhatsApp.href = `https://wa.me/51935114974?text=${encodeURIComponent(mensajeWhatsApp)}`;
         }
     }
 

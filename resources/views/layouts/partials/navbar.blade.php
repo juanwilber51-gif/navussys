@@ -50,7 +50,7 @@
             <!-- Accion rapida: Boton destacado para atencion directa por WhatsApp -->
             <div class="d-flex align-items-center gap-2">
                 <!-- Enlace directo al WhatsApp oficial de NAVUSSYS -->
-                <a href="https://wa.me/51935114374" target="_blank" class="btn btn-emerald-gradient rounded-pill px-3 py-2 fw-semibold d-flex align-items-center gap-2 shadow-emerald">
+                <a href="https://wa.me/51935114974" target="_blank" class="btn btn-emerald-gradient rounded-pill px-3 py-2 fw-semibold d-flex align-items-center gap-2 shadow-emerald">
                     <!-- Icono de WhatsApp -->
                     <i class="bi bi-whatsapp fs-5"></i>
                     <!-- Texto de llamada a la accion -->

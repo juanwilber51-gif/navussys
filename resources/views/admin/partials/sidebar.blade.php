@@ -69,7 +69,7 @@
                 <!-- Nombre del desarrollador -->
                 <strong class="d-block text-white fs-xs text-truncate">Juan Wilber Supa Ttito</strong>
                 <!-- Correo electronico corporativo -->
-                <span class="text-slate-400 fs-xs d-block text-truncate">juanwilber@gmail.com</span>
+                <span class="text-slate-400 fs-xs d-block text-truncate">juanwilber51@gmail.com</span>
             </div>
         </div>
         <!-- Botones de accion para ver la tienda publica o cerrar sesion -->
