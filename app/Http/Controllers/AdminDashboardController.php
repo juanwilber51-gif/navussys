@@ -162,6 +162,37 @@ class AdminDashboardController extends Controller
         return redirect()->route('admin.dashboard')->with('msg', 'status_updated');
     }
 
+    // Genera y visualiza la Boleta o Factura Electronica oficial de un pedido
+    public function verComprobante(Request $request, $id)
+    {
+        // Busca el pedido con los datos del sistema vinculado
+        $pedido = Pedido::with('sistema')->findOrFail($id);
+
+        // Permite alternar entre boleta o factura mediante parametro GET
+        if ($request->has('tipo') && in_array($request->get('tipo'), ['boleta', 'factura'])) {
+            $tipoNuevo = $request->get('tipo'); // Tipo boleta o factura
+            $seriePrefijo = ($tipoNuevo === 'factura') ? 'F001' : 'B001'; // F001 para factura, B001 para boleta
+            $serieCorrelativo = $seriePrefijo . '-' . str_pad($pedido->id, 6, '0', STR_PAD_LEFT); // Correlativo formateado
+            $pedido->update([
+                'tipo_comprobante' => $tipoNuevo, // Actualiza el tipo
+                'serie_correlativo' => $serieCorrelativo // Actualiza la serie
+            ]);
+        }
+
+        // Informacion fiscal oficial del emisor NAVUSSYS
+        $emisor = [
+            'empresa' => 'NAVUSSYS - Software & Soluciones Web', // Nombre comercial
+            'titular' => 'Ing. Juan Wilber Supa Ttito', // Desarrollador titular
+            'ruc' => '10729485123', // RUC formal emisor
+            'direccion' => 'Avenida Grau con Calle 2 de Mayo, Cusco - Perú', // Domicilio fiscal
+            'telefono' => '+51 935114974', // WhatsApp oficial
+            'email' => 'juanwilber51@gmail.com' // Correo corporativo
+        ];
+
+        // Retorna la vista imprimible del comprobante electronico
+        return view('admin.comprobante', compact('pedido', 'emisor'));
+    }
+
     // Procesa y entrega la descarga del documento formal APA 7ma Edicion
     public function downloadDoc()
     {

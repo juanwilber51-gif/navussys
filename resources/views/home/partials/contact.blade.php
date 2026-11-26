@@ -27,6 +27,7 @@
                     <h5 class="fw-bold text-slate-800 mb-3"><i class="bi bi-send-fill text-primary me-2"></i> Envíanos tu Consulta</h5>
                     <!-- Formulario de contacto procesado por JavaScript/AJAX -->
                     <form id="contactForm">
+                        @csrf {{-- Token de seguridad CSRF de Laravel --}}
                         <div class="row g-3">
                             <!-- Campo: Nombre completo -->
                             <div class="col-md-6">

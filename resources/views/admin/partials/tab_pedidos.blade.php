@@ -30,12 +30,14 @@
                             <th>Sistema</th>
                             <!-- Modalidad o tipo de licencia solicitada -->
                             <th>Licencia</th>
+                            <!-- Tipo de comprobante fiscal solicitado -->
+                            <th>Comprobante</th>
                             <!-- Monto total de la cotizacion -->
                             <th>Total</th>
                             <!-- Estado de seguimiento del pedido -->
                             <th>Estado</th>
-                            <!-- Ver notas o requerimientos adicionales -->
-                            <th>Detalles</th>
+                            <!-- Acciones: Detalles y emision de comprobante -->
+                            <th class="text-center">Acciones</th>
                         </tr>
                     </thead>
                     <!-- Registros de pedidos -->
@@ -67,6 +69,18 @@
                                 <td>{{ $p->sistema->nombre ?? 'Sistema Web' }}</td>
                                 <!-- Tipo de licencia con badge informativo -->
                                 <td><span class="badge bg-light text-dark border">{{ $p->tipo_licencia }}</span></td>
+                                <!-- Badge de Boleta o Factura con el correlativo SUNAT -->
+                                <td>
+                                    @if ($p->tipo_comprobante === 'factura')
+                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                                            <i class="bi bi-file-earmark-text me-1"></i> Factura {{ $p->numero_comprobante }}
+                                        </span>
+                                    @else
+                                        <span class="badge bg-indigo-subtle text-indigo border border-indigo-subtle">
+                                            <i class="bi bi-receipt me-1"></i> Boleta {{ $p->numero_comprobante }}
+                                        </span>
+                                    @endif
+                                </td>
                                 <!-- Monto total en soles -->
                                 <td><strong class="text-emerald">S/. {{ number_format($p->precio_total, 2) }}</strong></td>
                                 <!-- Formulario inline para actualizar el estado del pedido -->
@@ -90,13 +104,19 @@
                                         </select>
                                     </form>
                                 </td>
-                                <!-- Boton para ver observaciones mediante alerta emergente SweetAlert2 -->
-                                <td>
-                                    <!-- Boton con icono de ojo -->
-                                    <button class="btn btn-sm btn-outline-secondary" onclick="Swal.fire('Detalles del Pedido', '{{ addslashes($p->observaciones ?: 'Sin observaciones adicionales') }}', 'info')">
-                                        <!-- Icono de visualizar -->
-                                        <i class="bi bi-eye"></i>
-                                    </button>
+                                <!-- Acciones: Boton de Comprobante Oficial y Detalles -->
+                                <td class="text-center">
+                                    <div class="d-inline-flex gap-1">
+                                        <!-- Boton para emitir o ver la Boleta / Factura Electronica -->
+                                        <a href="{{ route('admin.pedido.comprobante', $p->id) }}" target="_blank" class="btn btn-sm btn-outline-primary py-1 px-2" title="Emitir o Ver Boleta / Factura Electrónica">
+                                            <i class="bi bi-receipt"></i> Comprobante
+                                        </a>
+                                        <!-- Boton para ver observaciones mediante alerta emergente SweetAlert2 -->
+                                        <button class="btn btn-sm btn-outline-secondary py-1 px-2" onclick="Swal.fire('Detalles del Pedido', '{{ addslashes($p->observaciones ?: 'Sin observaciones adicionales') }}', 'info')" title="Ver Notas del Cliente">
+                                            <!-- Icono de visualizar -->
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach

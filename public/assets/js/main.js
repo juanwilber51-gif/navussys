@@ -128,21 +128,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ----------------------------------------------------
-    // 4. SIMULADOR DE DEMO INTERACTIVA EN VIVO
+    // 4. CAMBIO DINAMICO DE TABS EN DEMO SIMULADOR
     // ----------------------------------------------------
     window.switchDemoTab = function(type) {
-        document.querySelectorAll('.demo-tab-content').forEach(el => el.classList.add('d-none'));
-        document.querySelectorAll('.demo-nav-btn').forEach(btn => btn.classList.remove('active', 'btn-primary'));
-        document.querySelectorAll('.demo-nav-btn').forEach(btn => btn.classList.add('btn-outline-light'));
-
-        const targetView = document.getElementById('demo-view-' + type);
-        if (targetView) targetView.classList.remove('d-none');
-
-        const activeBtn = document.getElementById('demo-btn-' + type);
-        if (activeBtn) {
-            activeBtn.classList.add('active', 'btn-primary');
-            activeBtn.classList.remove('btn-outline-light');
-        }
+        const tabs = ['pos', 'kardex', 'fact'];
+        tabs.forEach(t => {
+            const btn = document.getElementById(`demo-btn-${t}`);
+            const view = document.getElementById(`demo-view-${t}`);
+            if (btn && view) {
+                if (t === type) {
+                    btn.classList.add('btn-primary', 'active');
+                    btn.classList.remove('btn-outline-light');
+                    view.classList.remove('d-none');
+                } else {
+                    btn.classList.remove('btn-primary', 'active');
+                    btn.classList.add('btn-outline-light');
+                    view.classList.add('d-none');
+                }
+            }
+        });
 
         const urlBar = document.getElementById('demoUrlBar');
         if (urlBar) {
@@ -201,7 +205,29 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // ----------------------------------------------------
-    // 5. ENVIO DEL FORMULARIO DE PEDIDO / COTIZACION
+    // 5. SELECTOR DE TIPO DE COMPROBANTE EN EL MODAL DE PEDIDO
+    // ----------------------------------------------------
+    const tipoCompSelect = document.getElementById('orderTipoComprobante');
+    if (tipoCompSelect) {
+        tipoCompSelect.addEventListener('change', (e) => {
+            const val = e.target.value;
+            const label = document.getElementById('orderDocLabel');
+            const input = document.getElementById('orderDocNum');
+            if (val === 'factura') {
+                if (label) label.textContent = 'R.U.C. de la Empresa (11 dígitos) *:';
+                if (input) { input.placeholder = 'Ej: 20601234567'; input.required = true; }
+            } else if (val === 'boleta') {
+                if (label) label.textContent = 'D.N.I. del Cliente (8 dígitos):';
+                if (input) { input.placeholder = 'Ej: 72948512'; input.required = false; }
+            } else {
+                if (label) label.textContent = 'Documento de Identidad (Opcional):';
+                if (input) { input.placeholder = 'DNI o RUC'; input.required = false; }
+            }
+        });
+    }
+
+    // ----------------------------------------------------
+    // 6. ENVIO DEL FORMULARIO DE PEDIDO / COTIZACION
     // ----------------------------------------------------
     const orderForm = document.getElementById('orderFormModal');
     if (orderForm) {
@@ -214,12 +240,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(orderForm);
             // Token CSRF de Laravel
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            if (csrfToken && !formData.has('_token')) {
+                formData.append('_token', csrfToken);
+            }
 
             try {
                 const response = await fetch('/order/submit', {
                     method: 'POST',
                     headers: {
-                        'X-CSRF-TOKEN': csrfToken,
+                        'X-CSRF-TOKEN': csrfToken || '',
                         'Accept': 'application/json'
                     },
                     body: formData
@@ -228,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (res.success) {
                     Swal.fire({
-                        title: '¡Cotización Registrada!',
+                        title: '¡Solicitud y Comprobante Registrados!',
                         text: res.message,
                         icon: 'success',
                         confirmButtonText: 'Abrir WhatsApp Ahora',
@@ -253,13 +282,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 Swal.fire('Error de Conexión', 'No se pudo conectar con el servidor', 'error');
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="bi bi-send-check-fill me-1"></i> Confirmar y Enviar Cotización';
+                submitBtn.innerHTML = '<i class="bi bi-send-check-fill me-1"></i> Confirmar y Solicitar Comprobante';
             }
         });
     }
 
     // ----------------------------------------------------
-    // 6. ENVIO DEL FORMULARIO DE CONTACTO GENERAL
+    // 7. ENVIO DEL FORMULARIO DE CONTACTO GENERAL
     // ----------------------------------------------------
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
@@ -271,12 +300,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const formData = new FormData(contactForm);
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            if (csrfToken && !formData.has('_token')) {
+                formData.append('_token', csrfToken);
+            }
 
             try {
                 const response = await fetch('/contact/submit', {
                     method: 'POST',
                     headers: {
-                        'X-CSRF-TOKEN': csrfToken,
+                        'X-CSRF-TOKEN': csrfToken || '',
                         'Accept': 'application/json'
                     },
                     body: formData
@@ -304,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ----------------------------------------------------
-    // 7. ABRIR MODAL DE DETALLES DEL SISTEMA DINAMICO
+    // 8. ABRIR MODAL DE DETALLES DEL SISTEMA DINAMICO
     // ----------------------------------------------------
     window.openSystemDetails = async function(id) {
         try {

@@ -54,4 +54,7 @@ Route::middleware(['auth'])->group(function () {
 
     // Actualizacion de estados de pedidos de clientes
     Route::post('/admin/pedido/status', [AdminDashboardController::class, 'updatePedidoEstado'])->name('admin.pedido.status');
+
+    // Emision y visualizacion de Boleta o Factura Electronica oficial de pedidos
+    Route::get('/admin/pedido/{id}/comprobante', [AdminDashboardController::class, 'verComprobante'])->name('admin.pedido.comprobante');
 });

@@ -79,4 +79,34 @@ class NavussysTest extends TestCase
         // Verifica que la cabecera sea de tipo archivo Word
         $response->assertHeader('content-type', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
     }
+
+    // Verifica que el formulario de contacto funcione sin error de token CSRF
+    public function test_envio_formulario_contacto_exitoso(): void
+    {
+        // Envia peticion POST a la ruta de contacto
+        $response = $this->postJson('/contact/submit', [
+            'nombre' => 'Cliente Interesado',
+            'email' => 'cliente@ejemplo.com',
+            'telefono' => '987654321',
+            'asunto' => 'Consulta Sistema POS',
+            'mensaje' => 'Hola, deseo informacion del punto de venta'
+        ]);
+        // Verifica status HTTP 200 y respuesta exitosa
+        $response->assertStatus(200);
+        $response->assertJson(['success' => true]);
+    }
+
+    // Verifica que el comprobante electronico oficial (Boleta/Factura) se visualice correctamente
+    public function test_visualizacion_comprobante_oficial(): void
+    {
+        // Obtiene el administrador y el primer pedido existente
+        $admin = \App\Models\User::first();
+        $pedido = \App\Models\Pedido::first();
+        // Actua como admin y solicita el comprobante
+        $response = $this->actingAs($admin)->get("/admin/pedido/{$pedido->id}/comprobante");
+        // Verifica status 200 y datos de SUNAT
+        $response->assertStatus(200);
+        $response->assertSee('Homologado SUNAT');
+        $response->assertSee('R.U.C. N° 10729485123');
+    }
 }

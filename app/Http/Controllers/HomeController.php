@@ -108,6 +108,14 @@ class HomeController extends Controller
             'cliente_telefono' => 'required|string|max:50',
             // El tipo de licencia seleccionado
             'tipo_licencia' => 'nullable|string|max:50',
+            // Tipo de comprobante solicitado (boleta, factura o cotizacion)
+            'tipo_comprobante' => 'nullable|string|max:20',
+            // Numero de DNI o RUC
+            'documento_numero' => 'nullable|string|max:20',
+            // Razon social para facturas
+            'razon_social' => 'nullable|string|max:150',
+            // Direccion fiscal para facturas
+            'direccion_fiscal' => 'nullable|string|max:255',
             // Lista de servicios adicionales opcionales
             'servicios' => 'nullable|array',
             // Monto total cotizado
@@ -118,6 +126,8 @@ class HomeController extends Controller
 
         // Convierte el array de servicios en una cadena de texto legible
         $serviciosTexto = !empty($validated['servicios']) ? implode(', ', $validated['servicios']) : 'Ninguno';
+        // Determina el tipo de comprobante por defecto
+        $tipoComprobante = $validated['tipo_comprobante'] ?? 'boleta';
 
         // Registra el pedido en la base de datos
         $pedido = Pedido::create([
@@ -131,6 +141,14 @@ class HomeController extends Controller
             'cliente_telefono' => $validated['cliente_telefono'],
             // Guarda el tipo de licencia elegida o comercial por defecto
             'tipo_licencia' => $validated['tipo_licencia'] ?? 'comercial',
+            // Guarda el tipo de comprobante elegido
+            'tipo_comprobante' => $tipoComprobante,
+            // Guarda el numero de documento DNI o RUC
+            'documento_numero' => $validated['documento_numero'] ?? null,
+            // Guarda la razon social si aplica
+            'razon_social' => $validated['razon_social'] ?? null,
+            // Guarda la direccion fiscal si aplica
+            'direccion_fiscal' => $validated['direccion_fiscal'] ?? null,
             // Guarda los servicios adicionales concatenados
             'servicios_adicionales' => $serviciosTexto,
             // Guarda el precio total cotizado
@@ -141,6 +159,11 @@ class HomeController extends Controller
             'observaciones' => $validated['observaciones'] ?? ''
         ]);
 
+        // Asigna la serie correlativa generada al pedido
+        $seriePrefijo = ($tipoComprobante === 'factura') ? 'F001' : 'B001';
+        $serieCorrelativo = $seriePrefijo . '-' . str_pad($pedido->id, 6, '0', STR_PAD_LEFT);
+        $pedido->update(['serie_correlativo' => $serieCorrelativo]);
+
         // Incrementa el contador de ventas del sistema solicitado
         Sistema::where('id', $validated['sistema_id'])->increment('ventas_count');
 
@@ -148,13 +171,19 @@ class HomeController extends Controller
         $sistema = Sistema::find($validated['sistema_id']);
         // Determina el nombre o asigna un valor por defecto
         $nombreSistema = $sistema ? $sistema->nombre : 'Sistema Web';
+        // Nombre del comprobante para el mensaje
+        $nombreComprobanteTexto = ($tipoComprobante === 'factura') ? 'Factura Electrónica' : 'Boleta de Venta Electrónica';
 
         // Estructura el mensaje predeterminado que se abrira en WhatsApp
-        $whatsappText = "Hola Ing. Juan Wilber Supa Ttito (*NAVUSSYS*), solicito cotización para el sistema:\n\n"
+        $whatsappText = "Hola Ing. Juan Wilber Supa Ttito (*NAVUSSYS*), solicito compra / cotización para el sistema:\n\n"
                       // Concatena el nombre del sistema
                       . "📌 *Sistema:* {$nombreSistema}\n"
                       // Concatena el tipo de licencia
                       . "📋 *Licencia:* " . ($validated['tipo_licencia'] ?? 'Comercial') . "\n"
+                      // Concatena el comprobante solicitado
+                      . "🧾 *Comprobante:* {$nombreComprobanteTexto} ({$serieCorrelativo})\n"
+                      // Concatena el documento si fue provisto
+                      . (!empty($validated['documento_numero']) ? "🪪 *Doc (DNI/RUC):* {$validated['documento_numero']}\n" : "")
                       // Concatena los servicios seleccionados
                       . "➕ *Servicios:* {$serviciosTexto}\n"
                       // Concatena el monto estimado con formato monetario
@@ -168,7 +197,7 @@ class HomeController extends Controller
                       // Concatena observaciones si existen
                       . (!empty($validated['observaciones']) ? "📝 *Detalles:* {$validated['observaciones']}\n" : "")
                       // Pregunta de cierre para coordinar demostracion en vivo
-                      . "\n¿Podemos coordinar la demostración en vivo y detalles de entrega?";
+                      . "\n¿Podemos coordinar la demostración en vivo, comprobante y detalles de entrega?";
 
         // Genera el enlace directo para la API de WhatsApp web o movil
         $whatsappUrl = 'https://wa.me/51935114974?text=' . rawurlencode($whatsappText);
@@ -179,10 +208,12 @@ class HomeController extends Controller
             'success' => true,
             // Devuelve el ID generado del pedido
             'order_id' => $pedido->id,
+            // Devuelve la serie correlativa generada
+            'serie_correlativo' => $serieCorrelativo,
             // Devuelve la URL formateada para redirigir a WhatsApp
             'whatsapp_url' => $whatsappUrl,
             // Mensaje informativo para la notificacion del usuario
-            'message' => '¡Cotización registrada con éxito! Te redirigiremos a WhatsApp para atención inmediata.'
+            'message' => '¡Solicitud registrada con éxito! Te redirigiremos a WhatsApp para atención inmediata y entrega del comprobante.'
         ]);
     }
 
@@ -211,7 +242,7 @@ class HomeController extends Controller
             // Indica exito en la operacion
             'success' => true,
             // Mensaje de confirmacion para la alerta SweetAlert2
-            'message' => '¡Gracias por contactar a NAVUSSYS! El Ing. Juan Wilber Supa responderá a la brevedad posible.'
+            'message' => '¡Gracias por contactar a NAVUSSYS! El Ing. Juan Wilber responderá a la brevedad posible.'
         ]);
     }
 
