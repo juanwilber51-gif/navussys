@@ -118,17 +118,28 @@
                                     {{ $sys->descripcion_corta }}
                                 </p>
 
-                                <!-- Bloque de tecnologias empleadas -->
+                                <!-- Bloque de tecnologias empleadas con alta visibilidad -->
                                 <div class="mb-3">
-                                    <span class="d-block text-slate-400 fs-xs text-uppercase fw-semibold mb-1">Stack Tecnológico:</span>
-                                    <div class="d-flex flex-wrap gap-1">
-                                        <!-- Divide las tecnologias por coma y las muestra como badges -->
+                                    <!-- Titulo del stack tecnologico del sistema -->
+                                    <span class="d-block text-slate-500 fs-xs text-uppercase fw-bold mb-1.5">Stack Tecnológico:</span>
+                                    <!-- Contenedor flex con separacion entre badges -->
+                                    <div class="d-flex flex-wrap gap-1.5">
+                                        <!-- Itera sobre cada tecnologia separada por comas -->
                                         @foreach (explode(',', $sys->tecnologias) as $t)
-                                            <span class="badge bg-slate-100 text-slate-700 border rounded-pill fs-xs">
-                                                {{ trim($t) }}
-                                            </span>
+                                            <!-- Verifica que el elemento no este vacio tras recortar espacios -->
+                                            @if (trim($t))
+                                                <!-- Badge con texto nitido y legible de la tecnologia -->
+                                                <span class="tech-badge">
+                                                    <!-- Nombre de la tecnologia o libreria -->
+                                                    {{ trim($t) }}
+                                                </span>
+                                            <!-- Cierre de la condicion de verificacion -->
+                                            @endif
+                                        <!-- Fin del bucle de tecnologias -->
                                         @endforeach
+                                    <!-- Cierre del contenedor de badges -->
                                     </div>
+                                <!-- Cierre del bloque de stack tecnologico -->
                                 </div>
 
                                 <!-- Lista con las 3 primeras caracteristicas del sistema -->

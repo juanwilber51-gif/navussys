@@ -288,14 +288,53 @@ h1, h2, h3, h4, h5, h6, .brand-gradient-text {
 }
 
 /* Clases de utilidad */
-.bg-dark-navy { background-color: #0b1120; }
-.bg-slate-900 { background-color: #0f172a; }
-.text-indigo { color: #6366f1; }
-.text-emerald { color: #10b981; }
-.text-cyan { color: #06b6d4; }
-.fs-xs { font-size: 0.75rem; }
-.fs-sm { font-size: 0.875rem; }
-.tracking-wider { letter-spacing: 0.05em; }
-.shadow-emerald { box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35); }
-.hover-underline:hover { text-decoration: underline; }
-.hover-text-white:hover { color: #ffffff !important; }
+.bg-dark-navy { background-color: #0b1120; } /* Fondo azul marino muy oscuro */
+.bg-slate-950 { background-color: #020617 !important; } /* Fondo pizarra ultra oscuro */
+.bg-slate-900 { background-color: #0f172a !important; } /* Fondo pizarra oscuro */
+.bg-slate-800 { background-color: #1e293b !important; } /* Fondo pizarra intermedio oscuro */
+.bg-slate-700 { background-color: #334155 !important; } /* Fondo pizarra intermedio */
+.bg-slate-200 { background-color: #e2e8f0 !important; } /* Fondo pizarra claro */
+.bg-slate-100 { background-color: #f1f5f9 !important; } /* Fondo pizarra suave */
+.bg-slate-50 { background-color: #f8fafc !important; } /* Fondo pizarra extra suave */
+.text-slate-900 { color: #0f172a !important; } /* Color de texto pizarra 900 */
+.text-slate-800 { color: #1e293b !important; } /* Color de texto pizarra 800 */
+.text-slate-700 { color: #334155 !important; } /* Color de texto pizarra 700 con alta legibilidad */
+.text-slate-600 { color: #475569 !important; } /* Color de texto pizarra 600 */
+.text-slate-500 { color: #64748b !important; } /* Color de texto pizarra 500 */
+.text-slate-400 { color: #94a3b8 !important; } /* Color de texto pizarra 400 */
+.text-slate-300 { color: #cbd5e1 !important; } /* Color de texto pizarra 300 */
+.border-slate-800 { border-color: #1e293b !important; } /* Borde pizarra 800 */
+.border-slate-700 { border-color: #334155 !important; } /* Borde pizarra 700 */
+.border-slate-200 { border-color: #e2e8f0 !important; } /* Borde pizarra 200 */
+.text-indigo { color: #6366f1 !important; } /* Color de texto indigo vibrante */
+.text-emerald { color: #10b981 !important; } /* Color de texto esmeralda */
+.text-cyan { color: #06b6d4 !important; } /* Color de texto cian */
+.fs-xs { font-size: 0.75rem !important; } /* Tamano de fuente extra pequeno */
+.fs-sm { font-size: 0.875rem !important; } /* Tamano de fuente pequeno */
+.tracking-wider { letter-spacing: 0.05em !important; } /* Espaciado entre letras */
+.shadow-emerald { box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important; } /* Sombra verde esmeralda */
+.hover-underline:hover { text-decoration: underline !important; } /* Subrayado en hover */
+.hover-text-white:hover { color: #ffffff !important; } /* Texto blanco en hover */
+
+/* Badge de tecnologias visible con contraste perfecto y estilo profesional */
+.tech-badge {
+    background-color: #eef2ff !important; /* Fondo azul tenue indigo */
+    color: #312e81 !important; /* Texto azul oscuro indigo de alta visibilidad */
+    border: 1px solid #c7d2fe !important; /* Borde sutil indigo */
+    font-size: 0.73rem !important; /* Tamano de texto legible y proporcionado */
+    font-weight: 600 !important; /* Grosor de fuente seminegrita para maxima nitidez */
+    padding: 0.28rem 0.65rem !important; /* Relleno vertical y horizontal equilibrado */
+    border-radius: 50rem !important; /* Bordes redondeados estilo pastilla/pill */
+    display: inline-flex !important; /* Formato inline flex para alinear */
+    align-items: center !important; /* Centrado vertical de iconos o texto */
+    line-height: 1.2 !important; /* Altura de linea ajustada */
+    transition: all 0.2s ease-in-out !important; /* Transicion suave al interactuar */
+}
+
+/* Efecto hover interactivo para los badges de tecnologias */
+.tech-badge:hover {
+    background-color: #e0e7ff !important; /* Fondo ligeramente mas acentuado en hover */
+    color: #1e1b4b !important; /* Texto aun mas contrastado en hover */
+    border-color: #a5b4fc !important; /* Borde mas definido en hover */
+    transform: translateY(-1px) !important; /* Ligero levantamiento al pasar cursor */
+}
