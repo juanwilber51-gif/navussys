@@ -1,65 +1,73 @@
 <?php
-// Define el archivo como script PHP de Laravel 12
+// Declara el namespace del controlador de autenticacion
 namespace App\Http\Controllers;
-// Importa la clase Request para recibir peticiones HTTP
+
+// Importa la clase Request para manejar datos HTTP entrantes
 use Illuminate\Http\Request;
-// Importa el Facade Auth para manejar la autenticacion del administrador
+// Importa la clase RedirectResponse para tipar retornos de redireccion
+use Illuminate\Http\RedirectResponse;
+// Importa la clase View para tipar retornos de vistas Blade
+use Illuminate\View\View;
+// Importa el Facade Auth para autenticar y gestionar sesiones de usuario
 use Illuminate\Support\Facades\Auth;
 
-// Controlador encargado del acceso privado y cierre de sesion del administrador
+// Controlador que gestiona el acceso y cierre de sesion del administrador
 class AdminAuthController extends Controller
 {
-    // Muestra la vista privada con el formulario de login administrativo
-    public function showLogin()
+    // Muestra la vista del formulario de inicio de sesion del administrador
+    public function showLogin(): View|RedirectResponse
     {
-        // Verifica si el administrador ya cuenta con una sesion activa
+        // Verifica si el administrador ya tiene una sesion activa
         if (Auth::check()) {
-            // Redirige directamente al panel de administracion
+            // Redirige directamente al panel de administracion si ya esta autenticado
             return redirect()->route('admin.dashboard');
         }
 
-        // Renderiza y devuelve la vista Blade del formulario de login
+        // Renderiza y retorna la vista Blade del formulario de login
         return view('admin.login');
     }
 
-    // Valida y autentica las credenciales ingresadas por el administrador
-    public function login(Request $request)
+    // Valida las credenciales e inicia la sesion del administrador
+    public function login(Request $request): RedirectResponse
     {
-        // Valida que los datos recibidos cumplan las reglas de acceso
+        // Valida que los campos requeridos tengan formato correcto
         $credentials = $request->validate([
-            // Correo electronico obligatorio y con formato valido
-            'email' => 'required|email',
-            // Contraseña de acceso obligatoria en formato texto
+            // El correo electronico es obligatorio y debe tener formato valido
+            'email'    => 'required|email',
+            // La contrasena es obligatoria y de tipo texto
             'password' => 'required|string',
         ]);
 
-        // Intenta la autenticacion mediante el guard web con recordatorio de sesion
+        // Intenta autenticar al usuario con las credenciales validadas y recordar sesion
         if (Auth::attempt($credentials, true)) {
-            // Regenera el ID de sesion para evitar ataques de fijacion de sesion
+            // Regenera el ID de sesion para prevenir ataques de fijacion de sesion
             $request->session()->regenerate();
-            // Redirige a la ruta deseada o al panel de control por defecto
+
+            // Redirige a la ruta solicitada o al dashboard por defecto
             return redirect()->intended(route('admin.dashboard'));
         }
 
-        // Si las credenciales fallan, regresa con el error correspondiente
+        // Si la autenticacion falla, retorna con mensaje de error en el campo email
         return back()->withErrors([
-            // Mensaje de credenciales incorrectas para el usuario
+            // Mensaje de error cuando las credenciales no coinciden
             'email' => 'Correo o contraseña incorrectos.',
-        // Mantiene unicamente el campo email en el formulario
+        // Conserva unicamente el valor del campo email en el formulario
         ])->onlyInput('email');
     }
 
-    // Cierra de manera segura la sesion del administrador
-    public function logout(Request $request)
+    // Cierra de manera segura la sesion activa del administrador
+    public function logout(Request $request): RedirectResponse
     {
-        // Cierra la sesion activa en el sistema de autenticacion
+        // Termina la sesion del usuario autenticado en el guard web
         Auth::logout();
-        // Invalida la sesion actual eliminando todos los datos almacenados
+
+        // Invalida los datos de la sesion actual para limpiar toda la informacion guardada
         $request->session()->invalidate();
-        // Regenera el token CSRF para prevenir ataques en formularios futuros
+
+        // Genera un nuevo token CSRF para proteger los formularios futuros contra ataques
         $request->session()->regenerateToken();
 
-        // Redirige al visitante a la pagina de inicio publica
+        // Redirige al visitante hacia la portada publica del sitio
         return redirect()->route('home');
     }
 }
