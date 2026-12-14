@@ -231,7 +231,7 @@ php artisan test
 
 ## Contacto del Responsable
 
-- **Desarrollador Responsable:** Ing. Juan Wilber Supa Ttito
+- **Desarrollador Responsable:** Juan Wilber Supa Ttito
 - **WhatsApp Comercial:** `+51 935114974`
 - **Correo Electrónico:** `juanwilber51@gmail.com`
 - **Dirección Referencial:** Avenida Grau con Calle 2 de Mayo, Espinar – Cusco – Perú
